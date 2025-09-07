@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: kyc-match-daily
+spec:
+  schedule: "15 02 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: kyc-match
+            image: your-registry/kyc-batch:0.0.1
+            args:
+              - --job.name=kycMatchJob
+              - dateFrom=$(date -d "yesterday" +%F)
+              - dateTo=$(date -d "yesterday" +%F)
+              - historyDays=365
+              - simThreshold=0.85
+              - reportDir=/data/out
+              - run.id=$(date +%s)
+            volumeMounts:
+              - name: out
+                mountPath: /data/out
+          volumes:
+            - name: out
+              persistentVolumeClaim:
+                claimName: report-pvc

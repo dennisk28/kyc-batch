@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/batchdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8}
+    username: ${DB_USER:batch}
+    password: ${DB_PASS:batch}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  batch:
+    jdbc:
+      initialize-schema: always  # first run will create Spring Batch tables
+    job:
+      enabled: true
+  h2:
+    console:
+      enabled: false
+logging:
+  level:
+    root: INFO
+    com.example.kyc: INFO
